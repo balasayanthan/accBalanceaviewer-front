@@ -1,0 +1,34 @@
+<div class="balance-container">
+  <div style="max-width: 600px; margin: auto;">
+    <h2>Balances for {{ month }}/{{ year }}</h2>
+    <hr>
+    <div style="display: flex; gap: 1rem; align-items: center;">
+      <mat-form-field appearance="fill">
+        <mat-label>Month</mat-label>
+        <select matNativeControl [(ngModel)]="month" name="month" (ngModelChange)="fetchBalances()">
+          <option *ngFor="let m of [1,2,3,4,5,6,7,8,9,10,11,12]" [value]="m">
+            &nbsp; {{  monthNames[m - 1] }}
+          </option>
+        </select>
+      </mat-form-field>
+      <mat-form-field appearance="fill">
+        <mat-label>Year</mat-label>
+        <input matInput type="number" [(ngModel)]="year" name="year" (ngModelChange)="fetchBalances()" />
+      </mat-form-field>
+      <button mat-raised-button color="primary" (click)="fetchBalances()">Refresh</button>
+    </div>
+
+    <p *ngIf="message" style="color: red;">{{ message }}</p>
+    <h2 class="balances-heading">Balances as of {{ monthNames[month - 1] }} {{ year }}</h2>
+
+    <mat-card *ngFor="let balance of balances" class="balance-card">
+      <div class="balance-row">
+        <div class="label">{{ balance.accountName }}</div>
+        <div class="amount">Rs. {{ balance.amount | number: '1.2-2' }}</div>
+      </div>
+    </mat-card>
+
+    <div *ngIf="loading" class="spinner"><mat-spinner diameter="40"></mat-spinner></div>
+    <p *ngIf="balances.length === 0" class="no-data">No balances available for selected period.</p>
+  </div>
+</div>

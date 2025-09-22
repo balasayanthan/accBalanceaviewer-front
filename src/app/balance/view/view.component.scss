@@ -1,0 +1,41 @@
+.spinner {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+.balance-container {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 1rem;
+}
+
+.balance-card {
+  margin-bottom: 1rem;
+  padding: 1rem;
+}
+
+.balance-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1rem;
+}
+
+.label {
+  font-weight: 600;
+}
+
+.amount {
+  font-weight: 500;
+  color: #3f51b5;
+}
+
+.no-data {
+  text-align: center;
+  margin-top: 2rem;
+  color: gray;
+}
+
+.balances-heading {
+  border-bottom: 1px solid #000;
+}

@@ -1,0 +1,19 @@
+<nav *ngIf="isLoggedIn()" class="navbar">
+  <svg width="220" height="40" viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg">
+    <g fill="white" font-family="Segoe UI, sans-serif">
+      <!-- Wallet Icon -->
+      <g>
+        <rect x="0" y="10" width="40" height="35" rx="5" ry="5" fill="white"/>
+        <polygon points="10,10 20,0 20,10" fill="white"/>
+        <!-- <circle cx="35" cy="25" r="5" fill="black"/> -->
+      </g>
+      <!-- Text -->
+      <text x="50" y="25" font-size="25" font-weight="bold">my</text>
+      <text x="50" y="45" font-size="25" font-weight="bold">accounts</text>
+    </g>
+  </svg>
+
+  <a *ngIf="isAdmin()" routerLink="/upload" routerLinkActive="active">Upload</a>
+  <a routerLink="/balances" routerLinkActive="active">Balances</a>
+  <button (click)="logout()">Logout</button>
+</nav>

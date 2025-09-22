@@ -1,0 +1,99 @@
+<!-- <div class="upload-box">
+  <h2>Upload Account Balance File</h2>
+
+  <div>
+    <label>File (.tsv):</label>
+    <input type="file" (change)="onFileChange($event)" />
+  </div>
+
+  <div>
+    <label>Month:</label>
+    <select [(ngModel)]="month">
+      <option *ngFor="let m of [1,2,3,4,5,6,7,8,9,10,11,12]" [value]="m">
+        {{ m }}
+      </option>
+    </select>
+  </div>
+
+  <div>
+    <label>Year:</label>
+    <input type="number" [(ngModel)]="year" />
+  </div>
+
+  <button (click)="upload()" [disabled]="loading">Upload</button>
+
+  <p *ngIf="message" [style.color]="message.includes('success') ? 'green' : 'red'">
+    {{ message }}
+  </p>
+</div> -->
+
+<mat-card class="upload-card">
+  <mat-card-header>
+    <mat-card-title>Upload Account Balance File</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content fxLayout="column" fxLayoutGap="16px">
+
+    <div fxLayout="row" fxLayoutAlign="start center" fxLayoutGap="8px">
+      <div>&nbsp;</div>
+      <button mat-stroked-button (click)="fileInput.click()">
+        {{ selectedFileName || 'Choose .tsv file…' }}
+      </button>
+      <input
+        #fileInput
+        type="file"
+        accept=".tsv"
+        hidden
+        (change)="onFileChange($event)"
+      />
+    </div>
+    <div>&nbsp;</div>
+
+    <!-- Month selector -->
+    <mat-form-field appearance="fill" class="half-width">
+      <mat-label>Month</mat-label>
+      <mat-select [(ngModel)]="month">
+        <mat-option *ngFor="let m of [1,2,3,4,5,6,7,8,9,10,11,12]" [value]="m">
+          {{ m }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Year input -->
+    <mat-form-field appearance="fill" class="half-width">
+      <mat-label>Year</mat-label>
+      <input
+        matInput
+        type="number"
+        [(ngModel)]="year"
+        placeholder="e.g. 2025"
+      />
+    </mat-form-field>
+
+    <!-- Upload button -->
+    <div fxLayout="row" fxLayoutAlign="end">
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="upload()"
+        [disabled]="loading"
+      >
+        {{ loading ? 'Uploading…' : 'Upload' }}
+      </button>
+    </div>
+
+    <!-- Feedback message -->
+    <p
+      *ngIf="message"
+      class="message"
+      [ngClass]="{
+        success: message.includes('success'),
+        error: !message.includes('success')
+      }"
+    >
+      {{ message }}
+    </p>
+  </mat-card-content>
+</mat-card>
+
+

@@ -1,0 +1,54 @@
+
+<div class="login-container" style="background-color: rgb(236, 236, 236);">
+  <mat-card class="login-card">
+    <mat-card-header class="login-header">
+      <mat-card-title>
+        <!-- svg wrapped in its own div -->
+        <div class="logo-wrapper">
+          <svg width="120" height="70" viewBox="0 0 200 50" xmlns="http://www.w3.org/2000/svg">
+            <g fill="blue" font-family="Segoe UI, sans-serif">
+              <!-- Wallet Icon -->
+              <g>
+                <rect x="0" y="10" width="40" height="35" rx="5" ry="5" fill="blue" />
+                <polygon points="10,10 20,0 20,10" fill="blue" />
+              </g>
+              <!-- Text -->
+              <text x="50" y="25" font-size="25" font-weight="bold">my</text>
+              <text x="50" y="45" font-size="25" font-weight="bold">accounts</text>
+            </g>
+          </svg>
+        </div>
+      </mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Username</mat-label>
+          <input matInput formControlName="username" placeholder="Enter your username" />
+          <mat-error *ngIf="form.get('username')?.hasError('required')">
+            Username is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Password</mat-label>
+          <input matInput formControlName="password" type="password" placeholder="Enter your password" />
+          <mat-error *ngIf="form.get('password')?.hasError('required')">
+            Password is required
+          </mat-error>
+        </mat-form-field>
+
+        <div class="actions">
+          <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+            Login
+          </button>
+        </div>
+
+        <mat-error *ngIf="error" class="error-msg">
+          {{ error }}
+        </mat-error>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

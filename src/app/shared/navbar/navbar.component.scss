@@ -1,0 +1,26 @@
+.navbar {
+  background-color: #1976d2;
+  color: white;
+  padding: 10px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+
+  a {
+    color: white;
+    text-decoration: none;
+  }
+
+  .active {
+    font-weight: bold;
+    text-decoration: underline;
+  }
+
+  button {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+  }
+}
